@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gracias por estos meses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#262046;
+    --panel:#352c5f;
+    --lav:#c8b6ff;
+    --mint:#b5f0de;
+    --pink:#ffb8da;
+    --peach:#ffd9b0;
+    --sky:#a9d6ff;
+    --text:#f7f3ff;
+    --muted:#cfc6ee;
+  }
+  *{box-sizing:border-box;margin:0}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(900px 500px at 15% -5%, rgba(200,182,255,.28), transparent 60%),
+      radial-gradient(800px 500px at 100% 10%, rgba(255,184,218,.2), transparent 60%),
+      radial-gradient(900px 600px at 50% 110%, rgba(169,214,255,.18), transparent 60%),
+      var(--night);
+    color:var(--text);
+    font-family:"Nunito",system-ui,sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+  }
+  h1,h2,h3{font-family:"Unbounded",system-ui,sans-serif;line-height:1.15;font-weight:800}
+  h2:focus{outline:none}
+  main{max-width:760px;margin:0 auto;padding:clamp(24px,6vw,56px) 20px 80px}
+
+  /* Portada */
+  .hero{text-align:center}
+  .hero h1{font-size:clamp(1.8rem,6vw,3rem);margin-bottom:14px;
+    background:linear-gradient(90deg,var(--lav),var(--pink),var(--peach),var(--mint),var(--sky));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:46ch;margin:0 auto;color:var(--muted);font-size:1.1rem}
+  .eq{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:64px;margin:30px auto 0;max-width:560px}
+  .eq span{flex:1;max-width:14px;border-radius:6px 6px 2px 2px;height:20%;
+    animation:bounce 1.1s ease-in-out infinite alternate}
+  @keyframes bounce{from{height:12%}to{height:100%}}
+
+  /* Cupones */
+  .cupones{display:grid;gap:26px;margin-top:48px}
+  .ticket{
+    position:relative;display:grid;grid-template-columns:1fr 160px;width:100%;
+    text-align:left;border:0;cursor:pointer;border-radius:26px;color:var(--night);font:inherit;
+    box-shadow:0 18px 60px rgba(255,184,218,.22);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .ticket:hover{transform:translateY(-3px);box-shadow:0 22px 64px rgba(200,182,255,.35)}
+  .ticket:focus-visible,.btn:focus-visible,input:focus-visible + span,.mute:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+  .ticket.a{background:linear-gradient(120deg,var(--lav),var(--pink) 55%,var(--peach))}
+  .ticket.b{background:linear-gradient(120deg,var(--mint),var(--sky) 55%,var(--lav))}
+  .ticket .main-part{padding:30px 30px 28px}
+  .ticket h2{font-size:clamp(1.15rem,3.4vw,1.55rem);margin-bottom:10px}
+  .ticket p{font-weight:600;max-width:36ch}
+  .stub{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    padding:20px 14px;border-left:3px dashed rgba(38,32,70,.45);
+    font-family:"Unbounded",sans-serif;font-size:2.6rem;font-weight:800;
+  }
+  .stub::before,.stub::after{
+    content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:var(--night);
+  }
+  .stub::before{top:-13px}
+  .stub::after{bottom:-13px}
+
+  /* Paneles */
+  .panel{background:var(--panel);border-radius:28px;padding:clamp(24px,5vw,44px);
+    border:1px solid rgba(200,182,255,.25);margin-top:48px}
+  .panel h2{font-size:clamp(1.3rem,4vw,1.8rem);margin-bottom:14px}
+  .panel p{color:var(--muted);margin-bottom:12px}
+  .panel .pregunta{color:var(--text);font-weight:700;font-size:1.1rem;margin:22px 0 14px}
+
+  .btn{
+    display:inline-block;border:0;cursor:pointer;text-decoration:none;
+    font:700 1rem "Nunito",sans-serif;padding:14px 26px;border-radius:999px;
+    background:linear-gradient(90deg,var(--mint),var(--sky),var(--lav));color:var(--night);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn.suave{background:transparent;color:var(--text);border:2px solid rgba(200,182,255,.5)}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px}
+
+  /* Sorpresa */
+  .reveal{animation:aparece .9s ease both}
+  @keyframes aparece{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  .taza{display:inline-block;animation:flota 3.4s ease-in-out infinite}
+  @keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .respuesta{font-weight:700;font-size:1.15rem;color:var(--text)}
+
+  /* Encuesta */
+  .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border:0;padding:0;margin:8px 0 22px}
+  .choice{position:relative;cursor:pointer}
+  .choice input{position:absolute;opacity:0;inset:0}
+  .choice span{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:18px 8px;border-radius:20px;font-weight:700;text-align:center;
+    background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.14);transition:all .15s;
+  }
+  .choice span b{font-size:2rem;font-weight:400}
+  .choice:nth-child(1) input:checked + span{background:var(--peach);color:var(--night);border-color:var(--peach)}
+  .choice:nth-child(2) input:checked + span{background:var(--sky);color:var(--night);border-color:var(--sky)}
+  .choice:nth-child(3) input:checked + span{background:var(--pink);color:var(--night);border-color:var(--pink)}
+  .choice:hover span{border-color:var(--lav)}
+  .submit{width:100%;font-size:1.1rem;padding:16px}
+  .msg{margin-top:14px;font-weight:700;min-height:1.4em;color:var(--pink)}
+
+  .mute{display:none}
+
+  @media (max-width:640px){
+    .ticket{grid-template-columns:1fr}
+    .stub{border-left:0;border-top:3px dashed rgba(38,32,70,.45);padding:16px;font-size:2.2rem}
+    .stub::before,.stub::after{top:-13px;bottom:auto}
+    .stub::before{left:-13px}
+    .stub::after{left:auto;right:-13px}
+    .ticket .main-part{padding:26px 22px}
+    .choices{grid-template-columns:1fr}
+    .choice span{flex-direction:row;justify-content:center;padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .eq span{animation:none;height:50%}
+    .taza,.reveal{animation:none}
+    html{scroll-behavior:auto}
+    .btn,.ticket,.choice span{transition:none}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <h1>Gracias por estos meses</h1>
+    <p>Terminamos esta etapa y quise dejarte algo para despedirla como se merece.</p>
+    <div class="eq" id="eq" aria-hidden="true"></div>
+  </header>
+
+  <!-- Pantalla 1: cupones -->
+  <section id="pantalla-cupones" aria-label="Cupones">
+    <div class="cupones">
+      <button class="ticket a" type="button" id="cupon1">
+        <span class="main-part">
+          <h2>Un antojo para mañana</h2>
+          <p>Porque una despedida también merece algo dulce</p>
+        </span>
+        <span class="stub" aria-hidden="true">🍬</span>
+      </button>
+      <button class="ticket b" type="button" id="cupon2">
+        <span class="main-part">
+          <h2>Una pequeña sorpresa</h2>
+          <p>Hay algo más que quería compartir contigo</p>
+        </span>
+        <span class="stub" aria-hidden="true">✨</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Pantalla 2: invitación (solo cupón 2) -->
+  <section class="panel reveal" id="pantalla-invitacion" hidden aria-live="polite">
+    <h2 tabindex="-1">¡Hay un plan pendiente! <span class="taza">☕</span></h2>
+    <p>¿Qué tal si un día salimos por un café, un helado o simplemente a platicar un rato?</p>
+    <p>Sin prisas, sin planes complicados. Simplemente pasar un buen rato.</p>
+    <div id="inv-pregunta">
+      <div class="pregunta">¿Te gustaría?</div>
+      <div class="acciones">
+        <button class="btn" type="button" id="resp-si">¡Sí, me gustaría! 😊</button>
+        <button class="btn suave" type="button" id="resp-no">Quizá en otra ocasión</button>
+      </div>
+    </div>
+    <p class="respuesta reveal" id="inv-respuesta" hidden></p>
+  </section>
+
+  <!-- Pantalla 3: encuesta de dulces -->
+  <section class="panel reveal" id="pantalla-encuesta" hidden>
+    <h2 tabindex="-1">Para mañana, ¿qué se te antoja?</h2>
+    <form id="form" novalidate>
+      <fieldset class="choices">
+        <legend class="sr" style="position:absolute;left:-9999px">Elige una opción</legend>
+        <label class="choice"><input type="radio" name="dulce" value="Gomitas"><span><b>🍬</b>Gomitas</span></label>
+        <label class="choice"><input type="radio" name="dulce" value="Sabritas"><span><b>🥔</b>Sabritas</span></label>
+        <label class="choice"><input type="radio" name="dulce" value="Galletas"><span><b>🍪</b>Galletas</span></label>
+      </fieldset>
+      <button type="submit" class="btn submit" id="enviar">Enviar</button>
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <!-- Pantalla 4: gracias -->
+  <section class="panel reveal" id="pantalla-gracias" hidden aria-live="polite">
+    <h2 tabindex="-1">¡Listo! 🍬</h2>
+    <p>Ya quedó anotado tu antojo para mañana. Gracias por estos meses y por todo.</p>
+  </section>
+
+</main>
+
+<script>
+  // Pega aquí la MISMA URL de Apps Script que usas en la primera página
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbyK84hROt9WNH49Ql_Dm04IzJRE4i3S2W82Mg8s7B7vAi3bWBWkS8RcIbp0o9KXw4o/exec";
+
+  const KEY = "especial_v1";
+  const NOMBRE_CUPON = { 1: "Un antojo para mañana", 2: "Una pequeña sorpresa" };
+  const $ = id => document.getElementById(id);
+  const PANTALLAS = ["cupones", "invitacion", "encuesta", "gracias"];
+
+  // Estado de la sesión (sessionStorage con respaldo en memoria)
+  let mem = {};
+  function leer() {
+    try { mem = JSON.parse(sessionStorage.getItem(KEY)) || mem; } catch (e) {}
+  }
+  function guardar(parcial) {
+    Object.assign(mem, parcial);
+    try { sessionStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) {}
+  }
+  leer();
+
+  // Barras del ecualizador
+  const colores = ["#c8b6ff", "#ffb8da", "#ffd9b0", "#b5f0de", "#a9d6ff"];
+  for (let i = 0; i < 34; i++) {
+    const s = document.createElement("span");
+    s.style.background = colores[i % colores.length];
+    s.style.animationDuration = (0.7 + Math.random() * 0.9).toFixed(2) + "s";
+    s.style.animationDelay = (-Math.random() * 1.5).toFixed(2) + "s";
+    $("eq").appendChild(s);
+  }
+
+  // Navegación por estado
+  let pantallaActual = null;
+  function mostrar(nombre) {
+    PANTALLAS.forEach(p => { $("pantalla-" + p).hidden = (p !== nombre); });
+    if (pantallaActual !== nombre) {
+      pantallaActual = nombre;
+      const h = $("pantalla-" + nombre).querySelector("h2");
+      if (h && nombre !== "cupones") { h.focus({ preventScroll: true }); }
+      if (nombre !== "cupones") { $("pantalla-" + nombre).scrollIntoView({ behavior: "smooth", block: "start" }); }
+    }
+  }
+  function render() {
+    if (mem.enviado) return mostrar("gracias");
+    if (mem.cupon === 1) return mostrar("encuesta");
+    if (mem.cupon === 2) return mostrar(mem.respuesta ? "encuesta" : "invitacion");
+    mostrar("cupones");
+  }
+
+  // Envío a Google Sheets (mismo mecanismo que la primera página)
+  function datos(etapa) {
+    return {
+      origen: "especial",
+      etapa: etapa, // "invitacion" o "final"
+      cupon: NOMBRE_CUPON[mem.cupon] || "",
+      vioInvitacion: mem.vioInvitacion ? "Sí" : "No",
+      respuestaInvitacion: mem.respuesta || "",
+      dulce: mem.dulce || ""
+    };
+  }
+  function enviar(etapa) {
+    return fetch(SHEET_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(datos(etapa))
+    });
+  }
+  const sinConectar = () => SHEET_URL.startsWith("https://docs.google.com/spreadsheets/d/12tfkIOFUAXeFKgltRXVgS5ADbIxgUgyeryd3bnJfo0E/edit?usp=sharing");
+
+  // Cupones
+  function elegirCupon(n) {
+    if (!mem.cupon) guardar({ cupon: n, vioInvitacion: n === 2 });
+    render();
+  }
+  $("cupon1").addEventListener("click", () => elegirCupon(1));
+  $("cupon2").addEventListener("click", () => elegirCupon(2));
+
+  // Invitación
+  function responder(texto, mensaje) {
+    if (mem.respuesta) return; // evita doble respuesta
+    guardar({ respuesta: texto });
+    $("resp-si").disabled = true;
+    $("resp-no").disabled = true;
+    $("inv-pregunta").hidden = true;
+    const r = $("inv-respuesta");
+    r.textContent = mensaje;
+    r.hidden = false;
+
+    // Se registra enseguida, por si no llega a terminar la encuesta
+    if (!sinConectar() && !mem.invEnviada) {
+      guardar({ invEnviada: true });
+      enviar("invitacion").catch(() => guardar({ invEnviada: false }));
+    }
+    // Continúa sola a la encuesta
+    setTimeout(() => { if (!mem.enviado) render(); }, 2800);
+  }
+  $("resp-si").addEventListener("click", () =>
+    responder("Sí, me gustaría", "¡Entonces queda pendiente! Me dará gusto compartir ese momento contigo. 😊"));
+  $("resp-no").addEventListener("click", () =>
+    responder("Quizá en otra ocasión", "¡No te preocupes! Lo importante es que disfrutes mucho esta nueva etapa. 😊"));
+
+  // Encuesta
+  let enviando = false;
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (enviando || mem.enviado) return;
+    const msg = $("msg");
+    msg.textContent = "";
+    const sel = document.querySelector('input[name="dulce"]:checked');
+    if (!sel) { msg.textContent = "Elige una opción para continuar."; return; }
+    guardar({ dulce: sel.value });
+    if (sinConectar()) { msg.textContent = "Falta conectar la hoja de Google: pega la URL de Apps Script en SHEET_URL."; return; }
+
+    enviando = true;
+    const btn = $("enviar");
+    btn.disabled = true; btn.textContent = "Enviando...";
+    try {
+      await enviar("final");
+      guardar({ enviado: true });
+      render();
+    } catch (err) {
+      msg.textContent = "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.";
+      enviando = false;
+      btn.disabled = false; btn.textContent = "Enviar";
+    }
+  });
+
+  // Al volver con "atrás" o recargar, se muestra la pantalla que corresponde al progreso
+  window.addEventListener("pageshow", () => { leer(); render(); });
+  render();
+</script>
+</body>
+</html>
