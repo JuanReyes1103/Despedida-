@@ -65,7 +65,7 @@
     transition:transform .2s, box-shadow .2s;
   }
   .ticket:hover{transform:translateY(-3px);box-shadow:0 22px 64px rgba(200,182,255,.35)}
-  .ticket:focus-visible,.btn:focus-visible,input:focus-visible + span,.mute:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+  .ticket:focus-visible,.btn:focus-visible,input:focus-visible + span,.mute:focus-visible,input[type=text]:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
   .ticket.a{background:linear-gradient(120deg,var(--lav),var(--pink) 55%,var(--peach))}
   .ticket.b{background:linear-gradient(120deg,var(--mint),var(--sky) 55%,var(--lav))}
   .ticket .main-part{padding:30px 30px 28px}
@@ -87,6 +87,7 @@
     border:1px solid rgba(200,182,255,.25);margin-top:48px}
   .panel h2{font-size:clamp(1.3rem,4vw,1.8rem);margin-bottom:14px}
   .panel p{color:var(--muted);margin-bottom:12px}
+  .panel .lead{margin-bottom:26px}
   .panel .pregunta{color:var(--text);font-weight:700;font-size:1.1rem;margin:22px 0 14px}
 
   .btn{
@@ -108,7 +109,9 @@
   .respuesta{font-weight:700;font-size:1.15rem;color:var(--text)}
 
   /* Encuesta */
-  .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border:0;padding:0;margin:8px 0 22px}
+  fieldset{border:0;padding:0;margin:0 0 26px}
+  legend,.q{font-weight:700;font-size:1.05rem;margin-bottom:10px;padding:0}
+  .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
   .choice{position:relative;cursor:pointer}
   .choice input{position:absolute;opacity:0;inset:0}
   .choice span{
@@ -121,7 +124,17 @@
   .choice:nth-child(2) input:checked + span{background:var(--sky);color:var(--night);border-color:var(--sky)}
   .choice:nth-child(3) input:checked + span{background:var(--pink);color:var(--night);border-color:var(--pink)}
   .choice:hover span{border-color:var(--lav)}
-  .submit{width:100%;font-size:1.1rem;padding:16px}
+  label.field{display:block;margin-bottom:16px;font-weight:600}
+  label.field>span{display:block;margin-bottom:6px}
+  input[type=text]{
+    width:100%;padding:13px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.18);
+    background:rgba(38,32,70,.7);color:var(--text);font:600 1rem "Nunito",sans-serif;
+  }
+  input[type=text]::placeholder{color:#9b92c4}
+  #detalle{display:none}
+  #detalle.on{display:block}
+  .three{display:grid;gap:10px}
+  .submit{width:100%;margin-top:6px;font-size:1.1rem;padding:16px}
   .msg{margin-top:14px;font-weight:700;min-height:1.4em;color:var(--pink)}
 
   /* Música */
@@ -198,17 +211,41 @@
     <p class="respuesta reveal" id="inv-respuesta" hidden></p>
   </section>
 
-  <!-- Pantalla 3: encuesta de dulces -->
+  <!-- Pantalla 3: encuesta completa -->
   <section class="panel reveal" id="pantalla-encuesta" hidden>
     <h2 tabindex="-1">Para mañana, ¿qué se te antoja?</h2>
+    <p class="lead">Elige una categoría, dime el sabor que te gustaría y escribe tus 3 opciones.</p>
+
     <form id="form" novalidate>
-      <fieldset class="choices">
-        <legend class="sr" style="position:absolute;left:-9999px">Elige una opción</legend>
-        <label class="choice"><input type="radio" name="dulce" value="Gomitas"><span><b>🍬</b>Gomitas</span></label>
-        <label class="choice"><input type="radio" name="dulce" value="Sabritas"><span><b>🥔</b>Sabritas</span></label>
-        <label class="choice"><input type="radio" name="dulce" value="Galletas"><span><b>🍪</b>Galletas</span></label>
+      <label class="field">
+        <span>Tu nombre</span>
+        <input type="text" id="nombre" autocomplete="given-name" required>
+      </label>
+
+      <fieldset>
+        <legend>Categoría</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="categoria" value="Galletas"><span><b>🍪</b>Galletas</span></label>
+          <label class="choice"><input type="radio" name="categoria" value="Sabritas"><span><b>🥔</b>Sabritas</span></label>
+          <label class="choice"><input type="radio" name="categoria" value="Dulces"><span><b>🍬</b>Dulces</span></label>
+        </div>
       </fieldset>
-      <button type="submit" class="btn submit" id="enviar">Enviar</button>
+
+      <div id="detalle">
+        <label class="field">
+          <span id="sabor-q"></span>
+          <input type="text" id="sabor" required>
+        </label>
+
+        <div class="q" id="lista-q"></div>
+        <div class="three">
+          <input type="text" id="op1" aria-label="Opción 1" required>
+          <input type="text" id="op2" aria-label="Opción 2" required>
+          <input type="text" id="op3" aria-label="Opción 3" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn submit" id="enviar">Enviar y canjear</button>
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
     </form>
   </section>
@@ -284,7 +321,12 @@
       cupon: NOMBRE_CUPON[mem.cupon] || "",
       vioInvitacion: mem.vioInvitacion ? "Sí" : "No",
       respuestaInvitacion: mem.respuesta || "",
-      dulce: mem.dulce || ""
+      nombre: mem.nombre || "",
+      categoria: mem.categoria || "",
+      sabor: mem.sabor || "",
+      opcion1: mem.opcion1 || "",
+      opcion2: mem.opcion2 || "",
+      opcion3: mem.opcion3 || ""
     };
   }
   function enviar(etapa) {
@@ -329,6 +371,32 @@
   $("resp-no").addEventListener("click", () =>
     responder("Quizá en otra ocasión", "¡No te preocupes! Lo importante es que disfrutes mucho esta nueva etapa. 😊"));
 
+  // Textos de la encuesta según la categoría
+  const copy = {
+    Galletas: {
+      sabor: "¿Qué sabor de galleta te gustaría?", saborPh: "Ej. chocolate con avellana",
+      lista: "Tus 3 galletas favoritas", ph: ["Ej. Emperador de chocolate", "Ej. Marías", "Ej. Oreo"]
+    },
+    Sabritas: {
+      sabor: "¿Qué sabor de Sabritas te gustaría?", saborPh: "Ej. queso con chile",
+      lista: "Tus 3 Sabritas favoritas", ph: ["Ej. Doritos Nacho", "Ej. Ruffles queso", "Ej. Sabritas Adobadas"]
+    },
+    Dulces: {
+      sabor: "¿Qué sabor de dulce te gustaría?", saborPh: "Ej. mango con chile",
+      lista: "Tus 3 dulces favoritos", ph: ["Ej. Pulparindo", "Ej. Panditas", "Ej. Mazapán"]
+    }
+  };
+  document.querySelectorAll('input[name="categoria"]').forEach(r => {
+    r.addEventListener("change", () => {
+      const c = copy[r.value];
+      $("sabor-q").textContent = c.sabor;
+      $("sabor").placeholder = c.saborPh;
+      $("lista-q").textContent = c.lista;
+      ["op1", "op2", "op3"].forEach((id, i) => $(id).placeholder = c.ph[i]);
+      $("detalle").classList.add("on");
+    });
+  });
+
   // Encuesta
   let enviando = false;
   $("form").addEventListener("submit", async e => {
@@ -336,9 +404,19 @@
     if (enviando || mem.enviado) return;
     const msg = $("msg");
     msg.textContent = "";
-    const sel = document.querySelector('input[name="dulce"]:checked');
-    if (!sel) { msg.textContent = "Elige una opción para continuar."; return; }
-    guardar({ dulce: sel.value });
+    const cat = document.querySelector('input[name="categoria"]:checked');
+    const d = {
+      nombre: $("nombre").value.trim(),
+      categoria: cat ? cat.value : "",
+      sabor: $("sabor").value.trim(),
+      opcion1: $("op1").value.trim(),
+      opcion2: $("op2").value.trim(),
+      opcion3: $("op3").value.trim()
+    };
+    if (!d.nombre) { msg.textContent = "Escribe tu nombre para continuar."; return; }
+    if (!d.categoria) { msg.textContent = "Elige galletas, Sabritas o dulces."; return; }
+    if (!d.sabor || !d.opcion1 || !d.opcion2 || !d.opcion3) { msg.textContent = "Completa el sabor y tus 3 opciones."; return; }
+    guardar(d);
     if (sinConectar()) { msg.textContent = "Falta conectar la hoja de Google: pega la URL de Apps Script en SHEET_URL."; return; }
 
     enviando = true;
@@ -351,7 +429,7 @@
     } catch (err) {
       msg.textContent = "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.";
       enviando = false;
-      btn.disabled = false; btn.textContent = "Enviar";
+      btn.disabled = false; btn.textContent = "Enviar y canjear";
     }
   });
 
