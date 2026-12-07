@@ -43,6 +43,14 @@
     background:linear-gradient(90deg,var(--lav),var(--pink),var(--peach),var(--mint),var(--sky));
     -webkit-background-clip:text;background-clip:text;color:transparent}
   .hero p{max-width:46ch;margin:0 auto;color:var(--muted);font-size:1.1rem}
+  .photo{
+    position:relative;max-width:560px;margin:30px auto 0;
+    padding:8px;border-radius:28px;
+    background:linear-gradient(135deg,var(--pink),var(--lav),var(--sky),var(--mint));
+    transform:rotate(-1.2deg);
+    box-shadow:0 0 60px rgba(200,182,255,.35);
+  }
+  .photo img{display:block;width:100%;height:auto;border-radius:21px}
   .eq{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:64px;margin:30px auto 0;max-width:560px}
   .eq span{flex:1;max-width:14px;border-radius:6px 6px 2px 2px;height:20%;
     animation:bounce 1.1s ease-in-out infinite alternate}
@@ -116,7 +124,14 @@
   .submit{width:100%;font-size:1.1rem;padding:16px}
   .msg{margin-top:14px;font-weight:700;min-height:1.4em;color:var(--pink)}
 
-  .mute{display:none}
+  /* Música */
+  .entrada{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:22px;text-align:center;padding:24px;
+    background:radial-gradient(700px 500px at 50% 40%, rgba(200,182,255,.35), transparent 65%), var(--night)}
+  .entrada h2{font-size:clamp(1.5rem,5vw,2.4rem);max-width:16ch}
+  .entrada .btn{font-size:1.15rem;padding:16px 34px}
+  .mute{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;
+    font-size:1.3rem;background:var(--lav);color:var(--night);box-shadow:0 6px 20px rgba(0,0,0,.35)}
 
   @media (max-width:640px){
     .ticket{grid-template-columns:1fr}
@@ -142,6 +157,9 @@
   <header class="hero">
     <h1>Gracias por estos meses</h1>
     <p>Terminamos esta etapa y quise dejarte algo para despedirla como se merece.</p>
+    <div class="photo">
+      <img src="foto.png" alt="Foto del equipo en la alberca">
+    </div>
     <div class="eq" id="eq" aria-hidden="true"></div>
   </header>
 
@@ -202,6 +220,13 @@
   </section>
 
 </main>
+
+<audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+<button class="mute" id="mute" type="button" aria-label="Activar música">🔇</button>
+<div class="entrada" id="entrada" hidden>
+  <h2>Tengo algo para ti</h2>
+  <button class="btn" id="entrar" type="button">Toca para entrar</button>
+</div>
 
 <script>
   // Pega aquí la MISMA URL de Apps Script que usas en la primera página
@@ -329,6 +354,22 @@
       btn.disabled = false; btn.textContent = "Enviar";
     }
   });
+
+  // Música: se intenta al abrir; si el navegador la bloquea, arranca al tocar "Toca para entrar"
+  const audio = $("musica"), entrada = $("entrada"), mute = $("mute");
+  audio.volume = 0.6;
+  function actualizaMute() {
+    mute.textContent = audio.paused ? "🔇" : "🔊";
+    mute.setAttribute("aria-label", audio.paused ? "Activar música" : "Silenciar música");
+  }
+  audio.addEventListener("play", actualizaMute);
+  audio.addEventListener("pause", actualizaMute);
+  audio.play().catch(() => { entrada.hidden = false; });
+  $("entrar").addEventListener("click", () => {
+    audio.play().catch(() => {});
+    entrada.hidden = true;
+  });
+  mute.addEventListener("click", () => { audio.paused ? audio.play().catch(() => {}) : audio.pause(); });
 
   // Al volver con "atrás" o recargar, se muestra la pantalla que corresponde al progreso
   window.addEventListener("pageshow", () => { leer(); render(); });
